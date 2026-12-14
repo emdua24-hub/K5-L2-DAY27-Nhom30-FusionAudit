@@ -11,6 +11,3 @@ sequence_03,cam05,,co,1,0,SNS,Rework,"Bù lệch thời gian khoảng 0,20 s cho
 sequence_04,cam01,,khong,0,0,,Release,"Trừ track 5 frame 0-19 (Rework) và track 8, 10 frame 0-19 (Hold), xem decision.md"
 sequence_04,cam03,,khong,0,0,,Release,"Trừ track 5 frame 0-19 (Rework) và track 8, 10 frame 0-19 (Hold), xem decision.md. Đã xem f6: hộp khớp (xe đỗ 0,9-3,6 px, xe chạy 0,5-3,5 px)"
 sequence_04,cam05,,khong,0,0,,Release,"Trừ track 90 frame 4-11 (Rework) và track 8, 10 frame 0-19 (Hold), xem decision.md"
-sequence_05,cam01,12,khong,1,0,SNS,Rework,"Hiệu chuẩn lại cam01 từ frame 12 (lệch 0,75°; xe đỗ 2,3 -> 13,4 px, xe chạy 2,1 -> 12,4 px, lệch như nhau). Frame 0-11 Release. Mở lại khi độ lệch mỗi frame không quá 0,5°"
-sequence_05,cam03,,khong,0,0,,Release,"Trừ track 3, 8 từ frame 15 (Rework, đổi ID), xem decision.md. Trung vị xe đỗ 2,3 px, xe chạy 2,1-2,9 px"
-sequence_05,cam05,,khong,0,0,,Release,"Trừ track 3, 8 từ frame 15 (Rework, đổi ID), xem decision.md. Đã xem f14, f15: hộp khớp thân xe (0,1-4,6 px)"
