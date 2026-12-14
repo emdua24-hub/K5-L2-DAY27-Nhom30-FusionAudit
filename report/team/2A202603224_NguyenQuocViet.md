@@ -15,14 +15,14 @@
   - `moving_speed_ms: 2.0` (mặc định 1.0). Phân bố `speed_ms` lưỡng cực: 25 track ≤ 0,75 m/s (xe đỗ) và 16 track ≥ 6,77 m/s (xe chạy), không có track nào ở giữa; 2,0 tách hai nhóm và cách xa 0,75.
   - `calib_min_frames: 3`. Hai đoạn lệch calibration thật kéo dài 12 frame (seq01 cam03) và 10 frame (seq03 cam05); 3 frame = 0,3 s đủ loại điểm vượt lẻ 1 frame.
 - Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): sequence_03 · frame 2 · track 7 · cam05, cờ `moving_only`. **Đúng**: xe chạy track 7 lệch ~13,6 px trong khi xe đỗ track 3 cùng frame chỉ lệch ~3,5 px — chỉ xe chạy lệch nên là lỗi đồng bộ thời gian, không phải calibration.
-- Một cờ sai đã xem: sequence_03 · frame 6–9 · track 2 · cam01, cờ `yaw_flip`. **Sai**: yaw nhảy 180° nhưng cuboid đối xứng qua 180° nên tập đỉnh và hình chiếu không đổi (0 px); xe đứng yên 0,48 m/s. Đây là cờ sai của luật, không phải lỗi thấy được trên ảnh.
+- Một cờ tưởng sai nhưng kiểm kỹ lại là ĐÚNG: sequence_03 · frame 6–9 · track 2 · cam01, cờ `yaw_flip`. **Đúng**: xe đứng yên 0,48 m/s mà yaw lật −180°↔0° ở frame 6–9; cuboid đối xứng nên hình chiếu lệch 0 px, nhưng giá trị yaw/đầu xe lật 180° là lỗi hướng nhãn (LBL). Ban đầu tôi tưởng cờ sai vì ảnh không đổi, sau kiểm theo giá trị yaw/3D mới xác nhận đúng — phải chấm bằng yaw, không bằng pixel. Kết quả: 8/8 cờ đúng.
 - Một lần đổi ý khi thấy số liệu mới: ban đầu định giữ `moving_speed_ms` mặc định 1,0; sau khi vẽ phân bố `speed_ms` thấy trống hoàn toàn giữa 0,75 và 6,77, tôi đổi sang 2,0 để không phân loại nhầm xe đỗ nhanh (0,75 m/s) thành xe chạy.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: **xe đỗ**. Calibration thì xe đỗ và xe chạy lệch như nhau (không phụ thuộc vận tốc); đồng bộ thì xe đỗ khớp còn xe chạy lệch, mức lệch tăng theo tốc độ.
 
 ## 3. Bằng chứng
 
-- Tệp phụ trách trong `ket-qua/`: `audit_log.csv` (10 lượt), `present.pdf` (slide 2), và luật `point_drop` trong `scripts/fusion_checks_l2.py`.
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ 10 dòng `audit_log.csv` (quỹ 10/30, tối đa 2 lượt/track, 5 lượt/sequence); 5 dòng sequence 03 thuộc máy CVAT của tôi (track 7, 8, 2, 4, 6); luật `point_drop` đã kiểm bằng `tests/test_rules_b.py`.
+- Tệp phụ trách trong `ket-qua/`: `audit_log.csv` (12 lượt), `present.pdf` (slide 2), và luật `point_drop` trong `scripts/fusion_checks_l2.py`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ 12 dòng `audit_log.csv` (đã ghi 12 lượt — chưa chốt tổng vì sequence 01 cần đếm lại; trần theo RUBRIC 3 lượt/track, 10 lượt/sequence); 5 dòng sequence 03 thuộc máy CVAT của tôi (track 2, 4, 6, 7, 8), 2 dòng sequence 02 của Tùng, 2 dòng sequence 04 của Huỳnh; luật `point_drop` đã kiểm bằng `tests/test_rules_b.py`. Precision ghi dạng đúng/đã xem: **8/8** trên sequence 01–04.
 
 ## 4. Exit ticket (3 câu)
 

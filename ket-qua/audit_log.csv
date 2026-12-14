@@ -9,3 +9,5 @@ sequence_03,11,4,cam01,Việt,"implied_speed 84 m/s: xe ID 4 trước khi nhảy
 sequence_03,12,6,cam01,Việt,implied_speed 84 m/s: hai ID có đổi chỗ không?,"f12 tâm track6 nhảy sang vị trí xa, ID 4 và 6 đổi chỗ cho nhau -> ID swap (LBL)"
 sequence_04,6,5,cam01,Huỳnh,size_plausible l=9.5m: xe con bị vẽ hộp dài hay xe lớn thật?,"Xe con thật nhưng hộp dài 9.5m gấp đôi thân, w/h bình thường -> nhãn chiều dài sai (LBL)"
 sequence_04,10,90,cam05,Huỳnh,no_support: chỗ hộp track90 có vật gì không?,"Không có vật và 0 điểm LiDAR trong box suốt f4-11 -> ghost (LBL/MDL)"
+sequence_02,10,8,cam03,Tùng,"Kiểm tra đối chứng seq02 sạch (residual cao nhất 18.7 px ở xe chạy)","Hộp bám đúng thân xe, lệch ở xe sát mép dưới ảnh bị cắt khung, không lỗi calib/sync"
+sequence_02,11,1,cam05,Tùng,"Kiểm tra đối chứng seq02 sạch (residual cao nhất 7.6 px ở xe đỗ)","Hộp ôm khớp thân xe đỗ, không lệch calib"
