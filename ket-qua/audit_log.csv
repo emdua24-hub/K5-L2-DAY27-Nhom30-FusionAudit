@@ -11,3 +11,6 @@ sequence_04,6,5,cam01,Huỳnh,size_plausible l=9.5m: xe con bị vẽ hộp dài
 sequence_04,10,90,cam05,Huỳnh,no_support: chỗ hộp track90 có vật gì không?,"Không có vật và 0 điểm LiDAR trong box suốt f4-11 -> ghost (LBL/MDL)"
 sequence_02,10,8,cam03,Tùng,"Kiểm tra đối chứng seq02 sạch (residual cao nhất cam03: 18.7 px ở xe chạy)","Hộp bám đúng thân xe chạy, lệch ở xe sát mép dưới ảnh bị cắt khung, không lỗi calib/sync"
 sequence_02,11,1,cam05,Tùng,"Kiểm tra đối chứng seq02 sạch (residual cao nhất cam05 xe đỗ: 7.6 px)","Hộp ôm khớp thân xe đỗ, không lệch calib"
+sequence_04,6,6,cam03,Huỳnh,đối chứng cam03 seq04 chưa mở ảnh,"Hộp khớp cả xe đỗ (0,9-3,6 px) và xe chạy (0,5-3,5 px), không lệch calib/sync"
+sequence_02,10,3,cam01,Huỳnh,đối chứng cam01 seq02 chưa mở ảnh,"Hộp khớp, xe đỗ 1,6-5,8 px, xe chạy 0,2-1,5 px; xe sát mép trái bị cắt khung nhưng bám đúng thân"
+sequence_03,2,8,cam03,Huỳnh,đối chứng cam03 seq03 chưa mở ảnh,"Hộp khớp, xe đỗ 1,0-2,7 px, xe chạy 0,8-2,9 px; cùng frame cam05 xe chạy lệch 13,6 px nên lệch đồng bộ chỉ ở cam05"
