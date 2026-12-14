@@ -32,7 +32,7 @@ So với mẫu, nhóm đổi `moving_px` từ 6,0 xuống 5,5 và `moving_speed_
 | Sequence 01 cam03, frame 8–19 | 18,7 px | 20,5 px | Calibration (`SNS`). Đã xem: mọi hộp lệch trái từ frame 8, cam01 và cam05 khớp |
 | Sequence 03 cam05, frame 0–19 (cờ 0–9) | 1,9 px | 12,5 px | Đồng bộ (`SNS`/`PRC`), ảnh và nhãn lệch khoảng 0,2 s trên cả 20 frame. Đã xem frame 2 và 15 |
 
-**Quỹ lượt mở ảnh.** Ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính. Ba lượt đối chứng ở sequence 02 cam01 frame 10, sequence 03 cam03 frame 2 và sequence 04 cam03 frame 6 cũng chưa ghi vào `audit_log.csv`.
+**Quỹ lượt mở ảnh.** Ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính. Các lượt của sequence 02, 03 và 04 đã ghi đủ.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 

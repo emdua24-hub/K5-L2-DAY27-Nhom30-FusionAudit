@@ -22,12 +22,13 @@
 - Tệp phụ trách trong `ket-qua/`: `thresholds.yaml`, `check_report.md`, `present.pdf` (slide 1, 3).
 - Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ `thresholds.yaml` và `check_report.md`; 2 dòng của `flags_01.csv` (đã xem 2, đúng 2); mục T1 trong `TEAM.md`.
 - Lượt mở ảnh: tôi đã lướt ảnh camera qua cả 20 frame của sequence 01, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện dưới tên tôi, chờ coach hướng dẫn cách tính.
+- Dùng AI: Claude Code hỗ trợ tính số liệu và soạn nháp báo cáo này, gồm cả phần trả lời Exit ticket. Phần quan sát trên CVAT do tôi tự xem.
 
 ## 4. Exit ticket (3 câu)
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời: ...
+   - Trả lời: Nhiều khả năng ảnh và nhãn lệch nhau về thời gian (lỗi đồng bộ), mã `SNS` hoặc `PRC`. Xe đỗ đứng yên nên ảnh chụp sớm hay muộn một chút vẫn khớp, còn xe chạy đã đi thêm một đoạn nên hộp trượt khỏi xe. Nếu là calibration thì xe đỗ cũng phải lệch, như cam03 của sequence 01 mà tôi đã xem: mọi xe đều lệch trái. Trường hợp trong câu hỏi giống cam05 của sequence 03.
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: ...
+   - Trả lời: Ngưỡng được chọn từ phân bố của sequence 01–04, nên kết quả tốt trên bốn sequence đó chưa chứng minh được gì cho dữ liệu mới. Sequence 05 là phép thử cho việc này. Nếu xem kết quả rồi mới chỉnh, ví dụ hạ `moving_px` để bắt thêm cờ, thì ngưỡng đã được chỉnh theo đáp án và phép thử mất giá trị. Tag `lock-d27` cho người chấm thấy ngưỡng có trước kết quả.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Trả lời: ...
+   - Trả lời: 80 m/s là 288 km/h, xe con không chạy được như vậy, nên lỗi nằm ở nhãn. Nguyên nhân 1: hai xe bị đổi ID cho nhau. Nguyên nhân 2: vẫn là xe đó nhưng hộp bị đặt sai chỗ ở một frame. Tôi mở một ảnh ở frame ngay sau cú nhảy, trên camera thấy được vị trí mới của hộp. Nếu hộp ôm khít một xe khác thì là đổi ID; nếu hộp nằm ở chỗ không có xe thì là đặt sai hộp. Track 4 và 6 của sequence 03 là trường hợp đầu: cả hai cùng nhảy 84 m/s và đổi đúng vị trí cho nhau.
