@@ -14,3 +14,7 @@ sequence_02,11,1,cam05,Tùng,"Kiểm tra đối chứng seq02 sạch (residual c
 sequence_04,6,6,cam03,Huỳnh,đối chứng cam03 seq04 chưa mở ảnh,"Hộp khớp cả xe đỗ (0,9-3,6 px) và xe chạy (0,5-3,5 px), không lệch calib/sync"
 sequence_02,10,3,cam01,Huỳnh,đối chứng cam01 seq02 chưa mở ảnh,"Hộp khớp, xe đỗ 1,6-5,8 px, xe chạy 0,2-1,5 px; xe sát mép trái bị cắt khung nhưng bám đúng thân"
 sequence_03,2,8,cam03,Huỳnh,đối chứng cam03 seq03 chưa mở ảnh,"Hộp khớp, xe đỗ 1,0-2,7 px, xe chạy 0,8-2,9 px; cùng frame cam05 xe chạy lệch 13,6 px nên lệch đồng bộ chỉ ở cam05"
+sequence_05,8,2,cam01,Huỳnh,calib_step cam01 f12-19: đối chứng trước frame 12,"Hộp khớp thân xe (xe đỗ track 2, xe chạy track 8 dưới 5 px)"
+sequence_05,14,3,cam01,Huỳnh,calib_step cam01: xe đỗ và xe chạy có cùng lệch không?,"Mọi hộp lệch trái 12-14 px, xe đỗ track 3 12,9 px, xe chạy track 8 11,9 px -> lệch calibration (SNS)"
+sequence_05,14,8,cam05,Huỳnh,implied_speed 91-95 m/s: ID 3 và 8 trước cú nhảy,"ID 8 trên xe đang chạy, ID 3 trên xe đỗ, hộp khớp (0,3/1,0 px)"
+sequence_05,15,3,cam05,Huỳnh,implied_speed: hai ID có đổi xe không?,"ID 3 sang xe đang chạy, ID 8 sang xe đỗ: đổi ID (LBL)"

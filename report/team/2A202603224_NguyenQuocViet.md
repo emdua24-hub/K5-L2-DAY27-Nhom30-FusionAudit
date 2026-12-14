@@ -21,8 +21,8 @@
 
 ## 3. Bằng chứng
 
-- Tệp phụ trách trong `ket-qua/`: `audit_log.csv` (15 lượt), `present.pdf` (slide 2), và luật `point_drop` trong `scripts/fusion_checks_l2.py`.
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ 15 dòng `audit_log.csv` (đã ghi 15 lượt — chưa chốt tổng vì sequence 01 cần đếm lại; trần theo RUBRIC 3 lượt/track, 10 lượt/sequence); 5 dòng sequence 03 thuộc máy CVAT của tôi (track 2, 4, 6, 7, 8), 2 dòng sequence 02 của Tùng, 5 dòng của Huỳnh (2 cờ seq04 + 3 dòng đối chứng cam03 seq04, cam01 seq02, cam03 seq03); luật `point_drop` đã kiểm bằng `tests/test_rules_b.py`. Precision ghi dạng đúng/đã xem: **8/8** trên sequence 01–04.
+- Tệp phụ trách trong `ket-qua/`: `audit_log.csv` (19 lượt), `present.pdf` (slide 2), và luật `point_drop` trong `scripts/fusion_checks_l2.py`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ 19 dòng `audit_log.csv` (đã ghi 19 lượt — chưa chốt tổng vì sequence 01 cần đếm lại; trần theo RUBRIC 3 lượt/track, 10 lượt/sequence); 5 dòng sequence 03 thuộc máy CVAT của tôi (track 2, 4, 6, 7, 8), 2 dòng sequence 02 của Tùng, 9 dòng của Huỳnh (2 cờ seq04 + 3 dòng đối chứng cam03 seq04, cam01 seq02, cam03 seq03 + 4 dòng sequence 05 xem trên CVAT task 75: calib cam01 và đổi ID track 3/8); luật `point_drop` đã kiểm bằng `tests/test_rules_b.py`. Precision ghi dạng đúng/đã xem: **8/8** trên sequence 01–04.
 
 ## 4. Exit ticket (3 câu)
 
