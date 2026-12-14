@@ -22,7 +22,7 @@ from day27_geometry import points_in_box, project_box, read_pcd_xyz, velo_to_cam
 DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
-    "min_points": 10, "match_gate_px": 120,
+    "min_points": 10, "match_gate_px": 120, "point_drop_frac": 0.5, "height_dev_frac": 0.15,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -217,6 +217,57 @@ def rule_template(ctx):
         bad = [r["frame"] for r in rows if (r["z"] - r["h"] / 2) - (-1.8) > 0.3]
         for start, end in runs(bad):
             out.append(flag(ctx, "label", "floating", "bottom > 0.3 m above ground", "", tid, start, end))
+    return out
+
+
+def lidar_counts(ctx, rows):
+    """LiDAR points inside the cuboid for each row, ignoring road points (same cut as no_support)."""
+    clouds, counts = ctx.setdefault("clouds", {}), []
+    for row in rows:
+        if row["frame"] not in clouds:
+            clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
+        cloud = clouds[row["frame"]]
+        counts.append(points_in_box(cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2], row))
+    return counts
+
+
+@rule("point_drop")
+def point_drop(ctx):
+    """Branch B: points in a cuboid fall below a fraction of the track's last 3 good frames.
+
+    Catches a box that slides off its object, or an object that disappears, part-way through a track.
+    A track that never had points is left to no_support.
+    """
+    th, out = ctx["th"], []
+    for tid, rows in ctx["tracks"].items():
+        good, low = [], {}
+        for row, count in zip(rows, lidar_counts(ctx, rows)):
+            ref = float(np.median(good[-3:])) if len(good) >= 3 else 0.0
+            if ref >= th["min_points"] and count < th["point_drop_frac"] * ref:
+                low[row["frame"]] = count / ref
+            else:
+                good.append(count)
+        for start, end in runs(low, th["no_support_frames"]):
+            value = np.median([low[f] for f in range(start, end + 1)])
+            out.append(flag(ctx, "support", "point_drop", f"{value:.0%} of previous points", "", tid, start, end))
+    return out
+
+
+@rule("height_outlier")
+def height_outlier(ctx):
+    """Branch B: cuboid height far from the median height of its class in this sequence."""
+    th, out, by_class = ctx["th"], [], {}
+    for tid, rows in ctx["tracks"].items():
+        by_class.setdefault(rows[0]["cls"], {})[tid] = rows
+    for cls, tracks in by_class.items():
+        # One vote per track, so a long bad track cannot pull the reference.
+        ref = float(np.median([np.median([r["h"] for r in rows]) for rows in tracks.values()]))
+        for tid, rows in tracks.items():
+            dev = {r["frame"]: (r["h"] - ref) / ref for r in rows}
+            for start, end in runs([f for f, d in dev.items() if abs(d) > th["height_dev_frac"]]):
+                worst = max((dev[f] for f in range(start, end + 1)), key=abs)
+                out.append(flag(ctx, "label", "height_outlier", f"{worst:+.0%} vs {cls} median {ref:.2f} m",
+                                "", tid, start, end))
     return out
 
 
