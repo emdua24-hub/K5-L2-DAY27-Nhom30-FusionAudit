@@ -5,9 +5,9 @@ sequence_01,cam05,,khong,0,0,,Release,"Trừ track 3 frame 10-19 (Rework) và tr
 sequence_02,cam01,,khong,0,0,,Release,"Trừ track 7, 9 frame 0-17 (Hold, chờ coach), xem decision.md"
 sequence_02,cam03,,khong,0,0,,Release,"Trừ track 7, 9 frame 0-17 (Hold, chờ coach), xem decision.md"
 sequence_02,cam05,,khong,0,0,,Release,"Trừ track 7, 9 frame 0-17 (Hold, chờ coach), xem decision.md"
-sequence_03,cam01,,khong,0,0,,Release,"Trừ track 4, 6 từ frame 12 (Rework, đổi ID), xem decision.md"
+sequence_03,cam01,,khong,0,0,,Release,"Trừ track 2 frame 6-9 (Rework, yaw lật) và track 4, 6 từ frame 12 (Rework, đổi ID), xem decision.md"
 sequence_03,cam03,,chua_kiem,0,0,chua_kiem,Hold,Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và không thấy hộp lệch
-sequence_03,cam05,,co,1,0,SNS,Rework,"Bù lệch thời gian khoảng 0,20 s cho cả frame 0-19 (đã xem f2: xe chạy 13,6 px, xe đỗ 3,5 px; f15 xe chạy còn 5 px); mở lại khi hiệu xe chạy - xe đỗ mỗi frame dưới 5,5 px"
+sequence_03,cam05,,co,1,0,SNS,Rework,"Bù lệch thời gian khoảng 0,20 s cho cả frame 0-19 (đã xem f2: xe chạy 13,6 px, xe đỗ 3,5 px; f15: xe chạy track 8 118,5 px, xe đỗ track 3 2,9 px); mở lại khi hiệu xe chạy - xe đỗ mỗi frame dưới 5,5 px"
 sequence_04,cam01,,khong,0,0,,Release,"Trừ track 5 frame 0-19 (Rework) và track 8, 10 frame 0-19 (Hold), xem decision.md"
 sequence_04,cam03,,chua_kiem,0,0,chua_kiem,Hold,"Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và coach trả lời về cặp track 8, 10 trùng hộp frame 0-19"
 sequence_04,cam05,,khong,0,0,,Release,"Trừ track 90 frame 4-11 (Rework) và track 8, 10 frame 0-19 (Hold), xem decision.md"

@@ -1,23 +1,23 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 · Nhom30, nhánh B
 
-Trạng thái: sequence 01 và 04 đã xem xong, mỗi sequence 2/2 cờ; sequence 03 còn 4 cờ chưa xem. Các số px, độ và m/s dưới đây do script tính. Cột Đã xem, Đúng, Sai chỉ cập nhật sau khi xem trong CVAT.
+Trạng thái: đã xem cả 8/8 cờ của sequence 01–04, cả 8 đều đúng. Các số px, độ và m/s dưới đây do script tính. Cột Đã xem, Đúng, Sai chỉ cập nhật sau khi xem trong CVAT.
 
-**Quỹ lượt mở ảnh:** ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` chưa ghi các lượt này, chờ coach hướng dẫn cách tính.
+**Quỹ lượt mở ảnh:** ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính. Hai lượt đối chứng ở sequence 02 cũng chưa ghi vào nhật ký.
 
 ## 1. Cờ theo luật
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | cam03, frame 8–19, 1,10°; trên ảnh mọi xe lệch trái từ frame 8, cam01 và cam05 khớp |
-| moving_only | 03 | 1 | 0 | 0 | 0 | chưa xem | cam05, frame 0–9, xe chạy lệch hơn xe đỗ 9,7 px |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | cam05, frame 0–9, xe chạy lệch hơn xe đỗ 9,7 px; lỗi kéo dài cả 20 frame (mục 3); `SNS` hoặc `PRC` |
 | size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 | track 5, frame 0–19; hộp dài 9,50 m, điểm LiDAR của xe chỉ dài khoảng 4,8 m; ảnh cam01 frame 6 là xe con; `LBL` |
 | size_drift | 01 | 1 | 1 | 1 | 0 | 1/1 | track 3, frame 10–19, kích thước đổi 25%; hộp dài 5,44 m, cụm điểm LiDAR vẫn dài 4,35 m |
-| size_drift (cờ `yaw_flip`) | 03 | 1 | 0 | 0 | 0 | chưa xem | track 2, frame 6–9, hướng nhảy 180° |
-| implied_speed | 03 | 2 | 0 | 0 | 0 | chưa xem | track 4 và 6, frame 11–12, 84 m/s |
+| size_drift (cờ `yaw_flip`) | 03 | 1 | 1 | 1 | 0 | 1/1 | track 2, frame 6–9, hướng từ −180° sang 0° rồi về −180° dù xe đỗ; khung trên ảnh không đổi vì cuboid đối xứng, nên xác nhận bằng giá trị yaw; `LBL` |
+| implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | track 4 và 6, frame 11–12, 84 m/s; hai ID đổi xe cho nhau; `LBL` |
 | no_support | 04 | 1 | 1 | 1 | 0 | 1/1 | track 90, frame 4–11; ở frame 10, cả 40 điểm trong hộp cao không quá khoảng 2 cm, tức mặt đường; ảnh cam05 frame 10 là đường trống; box ma, `LBL` hoặc `MDL` |
 | point_drop (nhánh B) | 01–04 | 0 | 0 | 0 | 0 | 0/0 | không có cờ; chỉ thử bằng lỗi cấy trong `tests/test_rules_b.py` |
 | height_outlier (nhánh B) | 01–04 | 0 | 0 | 0 | 0 | 0/0 | như trên |
-| **Tổng** | | **8** | **4** | **4** | **0** | **4/4** | còn 4 cờ của sequence 03 chưa xem |
+| **Tổng** | | **8** | **8** | **8** | **0** | **8/8** | |
 
 Luật nào cũng có dưới 3 cờ, nên phải xem cả 8 cờ.
 
@@ -54,13 +54,13 @@ Hiệu 4,5 px là mức cao nhất trên 11 camera × sequence không bị `movi
 
 **Calibration, sequence 01 cam03.** Ở frame 12, xe đỗ track 4 lệch 16,4 px, xe chạy track 8 lệch 20,1 px.
 
-**Đồng bộ, sequence 03 cam05.** Ở frame 2, xe đỗ track 3 lệch 3,5 px, xe chạy track 7 lệch 13,6 px.
+**Đồng bộ, sequence 03 cam05.** Ở frame 2, xe đỗ track 3 lệch 3,5 px, xe chạy track 7 lệch 13,6 px. Ở frame 15, xe đỗ track 3 lệch 2,9 px, xe chạy track 8 lệch 118,5 px vì xe đã tới gần camera.
 
-**Lệch đồng bộ có thể kéo dài cả 20 frame, dù cờ chỉ báo frame 0–9.** Dịch cuboid xe chạy theo vận tốc của nó rồi tìm độ dịch thời gian cho độ lệch nhỏ nhất, kết quả là 0,20 s ở frame 0–9 (còn 2,6 px) và 0,22 s ở frame 10–19 (còn 1,9 px). Các camera không có cờ đều cho kết quả trong khoảng ±0,04 s. Độ lệch px ở đoạn sau nhỏ hơn vì phần lớn xe chạy còn trong khung đã đi xa, không phải vì lỗi đã hết. Vì vậy khoảng frame của `moving_only` là mức tối thiểu.
+**Lệch đồng bộ kéo dài cả 20 frame, dù cờ chỉ báo frame 0–9.** Dịch cuboid xe chạy theo vận tốc của nó rồi tìm độ dịch thời gian cho độ lệch nhỏ nhất, kết quả là 0,20 s ở frame 0–9 (còn 2,6 px) và 0,22 s ở frame 10–19 (còn 1,9 px). Các camera không có cờ đều cho kết quả trong khoảng ±0,04 s. Độ lệch px ở đoạn sau nhỏ hơn vì phần lớn xe chạy còn trong khung đã đi xa, không phải vì lỗi đã hết. Vì vậy khoảng frame của `moving_only` là mức tối thiểu.
 
-## 4. Lượt mở ảnh dự kiến
+## 4. Các ảnh dùng để xác nhận cờ
 
-Danh sách gợi ý từ số liệu. Dòng 1–3 (sequence 01) và dòng 9–10 (sequence 04) đã xem; dòng 4–8 (sequence 03) chưa thực hiện.
+Cả 10 ảnh đã xem. Kết quả từng ảnh ở `audit_log.csv`.
 
 | # | Seq | Frame | Camera | Track | Cần trả lời |
 | ---: | --- | ---: | --- | ---: | --- |
