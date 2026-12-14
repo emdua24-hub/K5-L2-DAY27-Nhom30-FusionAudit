@@ -32,7 +32,7 @@ So với mẫu, nhóm đổi `moving_px` từ 6,0 xuống 5,5 và `moving_speed_
 | Sequence 01 cam03, frame 8–19 | 18,7 px | 20,5 px | Calibration (`SNS`). Đã xem: mọi hộp lệch trái từ frame 8, cam01 và cam05 khớp |
 | Sequence 03 cam05, frame 0–19 (cờ 0–9) | 1,9 px | 12,5 px | Đồng bộ (`SNS`/`PRC`), ảnh và nhãn lệch khoảng 0,2 s trên cả 20 frame. Đã xem frame 2 và 15 |
 
-**Quỹ lượt mở ảnh.** Ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính. Hai lượt đối chứng ở sequence 02 (`frame 10 cam03 track 8` và `frame 11 cam05 track 1`, Tùng mở) đang chờ Việt bổ sung vào `audit_log.csv`.
+**Quỹ lượt mở ảnh.** Ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính. Ba lượt đối chứng ở sequence 02 cam01 frame 10, sequence 03 cam03 frame 2 và sequence 04 cam03 frame 6 cũng chưa ghi vào `audit_log.csv`.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
@@ -45,11 +45,11 @@ Chạy đúng **1 lần** bằng bộ ngưỡng đã khóa tại tag `lock-d27` 
 | `implied_speed` | `track 8` | 14–15 | `91 m/s` | Cặp đổi ID với track 3 tại frame 14→15 (`LBL`) |
 
 - Hai camera còn lại (`cam03`: trung vị `2,39 px`, hiệu chạy−đỗ `0,33 px`; `cam05`: trung vị `2,09 px`, hiệu `-0,09 px`) không có cờ.
-- Các cờ của `sequence_05` đang chờ xác nhận bằng quỹ lượt mở ảnh dự phòng (còn 18/30 lượt) để chốt `checked`/`correct` và quyết định cuối cùng trong `qc6.csv` / `decision.md`.
+- Các cờ của `sequence_05` đang chờ xác nhận bằng quỹ lượt mở ảnh dự phòng (số lượt còn lại chờ coach xác nhận, xem mục 2) để chốt `checked`/`correct` và quyết định cuối cùng trong `qc6.csv` / `decision.md`.
 
 ## 4. Quyết định bàn giao và điều kiện
 
-Đây là quyết định tạm, chờ coach trả lời về các cặp hộp trùng và chờ kết quả sequence 05. Chi tiết ở [qc6.csv](../../ket-qua/qc6.csv) và [decision.md](../../ket-qua/decision.md).
+Đây là quyết định tạm, chờ coach trả lời về ba cặp hộp trùng và chờ xác nhận 3 cờ của sequence 05. Mọi camera của sequence 01–04 đã được mở ít nhất 1 ảnh. Chi tiết ở [qc6.csv](../../ket-qua/qc6.csv) và [decision.md](../../ket-qua/decision.md).
 
 | Sequence | Đơn vị | Quyết định | Điều kiện |
 | --- | --- | --- | --- |
@@ -58,18 +58,16 @@ Chạy đúng **1 lần** bằng bộ ngưỡng đã khóa tại tag `lock-d27` 
 | 01 | track 8 và 10, frame 11–19 | Hold | Coach xác nhận hộp trùng là lỗi hay do dữ liệu mô phỏng |
 | 01 | Phần còn lại | Release | — |
 | 02 | track 7 và 9, frame 0–17 | Hold | Coach xác nhận hộp trùng là lỗi hay do dữ liệu mô phỏng |
-| 02 | cam01 | Hold | Chưa mở ảnh đối chứng; xem ít nhất 1 ảnh cam01 |
-| 02 | cam03, cam05 (trừ track 7, 9 f0–17) | Release | 0 cờ; đã mở đối chứng 2 lượt đều khớp |
+| 02 | Phần còn lại: cam01, cam03, cam05 | Release | — |
 | 03 | cam05, frame 0–19 | Rework · `SNS` | Bù lệch thời gian khoảng 0,20 s; hiệu xe chạy − xe đỗ mỗi frame dưới 5,5 px |
 | 03 | track 2, frame 6–9 | Rework · `LBL` | Sửa yaw về −180°, hết cờ `yaw_flip` |
 | 03 | track 4 và 6, từ frame 12 | Rework · `LBL` | Tách lại ID, hết cờ `implied_speed` |
-| 03 | cam03 | Hold | Xem ít nhất 1 ảnh |
-| 03 | cam01, trừ các track trên | Release | — |
+| 03 | cam01, cam03, trừ các track trên | Release | — |
 | 04 | track 5, frame 0–19 | Rework · `LBL` | Sửa chiều dài hộp 9,50 m về theo cụm điểm, khoảng 4,8 m |
 | 04 | track 90, frame 4–11 | Rework · `LBL`/`MDL` | Xóa box ma |
 | 04 | track 8 và 10, frame 0–19 | Hold | Coach xác nhận hộp trùng là lỗi hay do dữ liệu mô phỏng |
-| 04 | cam03 | Hold | Xem ít nhất 1 ảnh |
-| 04 | cam01, cam05, trừ các track trên | Release | — |
+| 04 | cam01, cam03, cam05, trừ các track trên | Release | — |
+| 05 | cam01, track 3 và track 8 | Chưa quyết định | Xem ảnh để xác nhận 3 cờ ở mục 3 |
 
 **Hộp trùng nhau.** Không luật nào báo, nhưng khi xem CVAT nhóm thấy hai xe chạy trùng hộp ở sequence 01 (track 8 và 10). Quét lại bằng số cho thấy hiện tượng này cũng có ở sequence 02 (track 7 và 9) và sequence 04 (track 8 và 10). Nhóm chưa kết luận đây là lỗi nhãn, vì các hộp vẫn chứa đủ điểm LiDAR.
 
