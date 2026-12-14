@@ -29,10 +29,10 @@ So với mẫu, nhóm đổi `moving_px` từ 6,0 xuống 5,5 và `moving_speed_
 
 | Vị trí | Xe đỗ | Xe chạy | Kết luận |
 | --- | ---: | ---: | --- |
-| Sequence 01 cam03, frame 8–19 | 18,7 px | 20,5 px | Calibration. Đã xem: mọi hộp lệch trái từ frame 8, cam01 và cam05 khớp |
-| Sequence 03 cam05, frame 0–9 | 1,9 px | 12,5 px | Đồng bộ, ảnh và nhãn lệch khoảng 0,2 s trên cả 20 frame. Đã xem frame 2 và 15 |
+| Sequence 01 cam03, frame 8–19 | 18,7 px | 20,5 px | Calibration (`SNS`). Đã xem: mọi hộp lệch trái từ frame 8, cam01 và cam05 khớp |
+| Sequence 03 cam05, frame 0–19 (cờ 0–9) | 1,9 px | 12,5 px | Đồng bộ (`SNS`/`PRC`), ảnh và nhãn lệch khoảng 0,2 s trên cả 20 frame. Đã xem frame 2 và 15 |
 
-**Quỹ lượt mở ảnh.** Ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính. Hai lượt đối chứng ở sequence 02 cũng chưa ghi vào nhật ký.
+**Quỹ lượt mở ảnh.** Ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính. Hai lượt đối chứng ở sequence 02 (`frame 10 cam03 track 8` và `frame 11 cam05 track 1`, Tùng mở) đang chờ Việt bổ sung vào `audit_log.csv`.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
@@ -51,7 +51,8 @@ Chưa chạy. Điền số cờ, camera hoặc track, khoảng frame và số c�
 | 01 | track 8 và 10, frame 11–19 | Hold | Coach xác nhận hộp trùng là lỗi hay do dữ liệu mô phỏng |
 | 01 | Phần còn lại | Release | — |
 | 02 | track 7 và 9, frame 0–17 | Hold | Coach xác nhận hộp trùng là lỗi hay do dữ liệu mô phỏng |
-| 02 | Phần còn lại | Release | — |
+| 02 | cam01 | Hold | Chưa mở ảnh đối chứng; xem ít nhất 1 ảnh cam01 |
+| 02 | cam03, cam05 (trừ track 7, 9 f0–17) | Release | 0 cờ; đã mở đối chứng 2 lượt đều khớp |
 | 03 | cam05, frame 0–19 | Rework · `SNS` | Bù lệch thời gian khoảng 0,20 s; hiệu xe chạy − xe đỗ mỗi frame dưới 5,5 px |
 | 03 | track 2, frame 6–9 | Rework · `LBL` | Sửa yaw về −180°, hết cờ `yaw_flip` |
 | 03 | track 4 và 6, từ frame 12 | Rework · `LBL` | Tách lại ID, hết cờ `implied_speed` |
