@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27 · Nhom30
 
-**Bản tạm.** Sequence 01–04 đã xem xong 8/8 cờ, cả 8 đều đúng. Còn Hold: ba cặp hộp trùng chờ coach. Mọi camera × sequence đã mở ít nhất 1 ảnh. Sequence 05 chưa chạy.
+**Bản tạm.** Sequence 01–04 đã xem xong 8/8 cờ, cả 8 đều đúng. Sequence 05 (chạy 1 lần tại tag `lock-d27`): 3/3 cờ đúng. Còn Hold: ba cặp hộp trùng chờ coach. Mọi camera × sequence đã mở ít nhất 1 ảnh. Sequence 05 chưa chạy.
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
 | --- | --- | --- | --- | --- |
@@ -21,6 +21,9 @@
 | 04 | track 8 và 10, frame 0–19 | **Hold** | Hai hộp trùng nhau tới 4,23 m theo chiều dài | Coach xác nhận đây là lỗi hay do dữ liệu mô phỏng |
 | 04 | Phần còn lại: cam01, cam05 | **Release** | Trung vị tối đa 3,1 px; đã xem 1 ảnh mỗi camera | — |
 | 04 | cam03 | **Release** | Trung vị tối đa 1,8–2,9 px. Đã xem frame 6: hộp khớp, xe đỗ 0,9–3,6 px, xe chạy 0,5–3,5 px | — |
+| 05 | cam01, frame 12–19 | **Rework** · `SNS` | Lệch 0,75° (ngưỡng 0,5°); xe đỗ 2,3 → 13,4 px, xe chạy 2,1 → 12,4 px, hai nhóm lệch như nhau. Đã xem frame 8 (khớp) và frame 14 (mọi hộp lệch trái khoảng 12–14 px) | Hiệu chuẩn lại cam01 từ frame 12; độ lệch mỗi frame không quá 0,5° |
+| 05 | track 3 và 8, từ frame 15 | **Rework** · `LBL` | Nhảy 95 và 91 m/s giữa frame 14 và 15: track 3 (xe đỗ, 0,66 m/s) nhảy từ (18,9; −6,0) sang làn xe chạy, track 8 (xe chạy, 6,18 m/s) nhảy vào đúng chỗ xe đỗ. Đã xem cam05 frame 14 và 15: hai ID tráo xe | Tách lại ID từ frame 15; chạy lại không còn cờ `implied_speed` |
+| 05 | Phần còn lại: cam01 frame 0–11, cam03, cam05 | **Release** | cam03, cam05: trung vị 1,7–2,9 px cả 20 frame; cam01 frame 0–11: 2,1–2,3 px | — |
 
 `qc6.csv` ghi theo camera × sequence nên cột `flags_confirmed` chỉ đếm cờ của camera. Cờ của track nằm trong bảng trên.
 
