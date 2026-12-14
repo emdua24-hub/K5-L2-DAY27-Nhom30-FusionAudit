@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 · Nhom30, nhánh B
 
-Trạng thái: sequence 01 đã xem xong 2/2 cờ; sequence 03 và 04 chưa xem. Các số px, độ và m/s dưới đây do script tính. Cột Đã xem, Đúng, Sai chỉ cập nhật sau khi xem trong CVAT.
+Trạng thái: sequence 01 và 04 đã xem xong, mỗi sequence 2/2 cờ; sequence 03 còn 4 cờ chưa xem. Các số px, độ và m/s dưới đây do script tính. Cột Đã xem, Đúng, Sai chỉ cập nhật sau khi xem trong CVAT.
 
 **Quỹ lượt mở ảnh:** ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` chưa ghi các lượt này, chờ coach hướng dẫn cách tính.
 
@@ -10,14 +10,14 @@ Trạng thái: sequence 01 đã xem xong 2/2 cờ; sequence 03 và 04 chưa xem.
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | cam03, frame 8–19, 1,10°; trên ảnh mọi xe lệch trái từ frame 8, cam01 và cam05 khớp |
 | moving_only | 03 | 1 | 0 | 0 | 0 | chưa xem | cam05, frame 0–9, xe chạy lệch hơn xe đỗ 9,7 px |
-| size_plausible | 04 | 1 | 0 | 0 | 0 | chưa xem | track 5, frame 0–19, dài 9,50 m |
+| size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 | track 5, frame 0–19; hộp dài 9,50 m, điểm LiDAR của xe chỉ dài khoảng 4,8 m; ảnh cam01 frame 6 là xe con; `LBL` |
 | size_drift | 01 | 1 | 1 | 1 | 0 | 1/1 | track 3, frame 10–19, kích thước đổi 25%; hộp dài 5,44 m, cụm điểm LiDAR vẫn dài 4,35 m |
 | size_drift (cờ `yaw_flip`) | 03 | 1 | 0 | 0 | 0 | chưa xem | track 2, frame 6–9, hướng nhảy 180° |
 | implied_speed | 03 | 2 | 0 | 0 | 0 | chưa xem | track 4 và 6, frame 11–12, 84 m/s |
-| no_support | 04 | 1 | 0 | 0 | 0 | chưa xem | track 90, frame 4–11, 0 điểm LiDAR |
+| no_support | 04 | 1 | 1 | 1 | 0 | 1/1 | track 90, frame 4–11; ở frame 10, cả 40 điểm trong hộp cao không quá khoảng 2 cm, tức mặt đường; ảnh cam05 frame 10 là đường trống; box ma, `LBL` hoặc `MDL` |
 | point_drop (nhánh B) | 01–04 | 0 | 0 | 0 | 0 | 0/0 | không có cờ; chỉ thử bằng lỗi cấy trong `tests/test_rules_b.py` |
 | height_outlier (nhánh B) | 01–04 | 0 | 0 | 0 | 0 | 0/0 | như trên |
-| **Tổng** | | **8** | **2** | **2** | **0** | **2/2** | còn 6 cờ chưa xem |
+| **Tổng** | | **8** | **4** | **4** | **0** | **4/4** | còn 4 cờ của sequence 03 chưa xem |
 
 Luật nào cũng có dưới 3 cờ, nên phải xem cả 8 cờ.
 
@@ -60,7 +60,7 @@ Hiệu 4,5 px là mức cao nhất trên 11 camera × sequence không bị `movi
 
 ## 4. Lượt mở ảnh dự kiến
 
-Danh sách gợi ý từ số liệu. Dòng 1–3 (sequence 01) đã xem; dòng 4–10 chưa thực hiện.
+Danh sách gợi ý từ số liệu. Dòng 1–3 (sequence 01) và dòng 9–10 (sequence 04) đã xem; dòng 4–8 (sequence 03) chưa thực hiện.
 
 | # | Seq | Frame | Camera | Track | Cần trả lời |
 | ---: | --- | ---: | --- | ---: | --- |
