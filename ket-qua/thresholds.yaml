@@ -1,0 +1,14 @@
+# Day 27 · ngưỡng của nhóm 30, nhánh B. Phân bố lấy từ sequence 01-04 (41 track).
+# "track_health": đọc thẳng từ track_health_0N.csv. "theo frame": tính bằng các hàm trong fusion_checks_l2.py.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: theo frame, hai đoạn lệch rõ kéo dài 12 frame (seq 01 cam03) và 10 frame (seq 03 cam05); 3 frame = 0,3 s đủ loại điểm vượt lẻ như seq 03 cam05 frame 11 (5,8 px)
+moving_px: 5.5          # lý do: theo frame, hiệu trung vị xe chạy - xe đỗ ở 11 camera còn lại tối đa 4,5 px; seq 03 cam05 frame 0-9 là 6,3-13,8 px; 5,5 nằm giữa 4,5 và 6,3
+moving_speed_ms: 2.0    # lý do: track_health, 25 track có speed_ms <= 0,75 và 16 track >= 6,77, không có track nào ở giữa; 2,0 tách hai nhóm và không sát 0,75
+size_cv: 0.05           # lý do: track_health, 38/41 track bằng 0, hai track 0,021 và một track 0,111; luật báo khi kích thước lệch quá 2 x 0,05 = 10%, nằm giữa 4,4% (seq 03 track 6) và 25% (seq 01 track 3)
+yaw_jump_deg: 120       # lý do: track_health, 40/41 track bằng 0, chỉ seq 03 track 2 nhảy 180 độ; 120 chừa 60 độ nhiễu cho cú lật 180
+v_max_car_ms: 50        # lý do: theo frame, tốc độ giữa hai frame tối đa 14,1 m/s, trừ seq 03 track 4 và 6 nhảy 84 m/s ở frame 11-12; 50 (180 km/h) nằm giữa hai mức
+no_support_frames: 3    # lý do: theo frame, 40/41 track có ít nhất 30 điểm LiDAR ở mọi frame; seq 04 track 90 có 0 điểm suốt 8 frame liền; 3 frame loại che khuất thoáng qua
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
