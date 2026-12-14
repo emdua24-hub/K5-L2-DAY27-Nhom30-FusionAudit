@@ -36,20 +36,19 @@ So với mẫu, nhóm đổi `moving_px` từ 6,0 xuống 5,5 và `moving_speed_
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Chạy đúng **1 lần** bằng bộ ngưỡng đã khóa tại tag `lock-d27` (qua `python -m labkit --checkpoint holdout`), xuất [flags_holdout.csv](../../ket-qua/flags_holdout.csv) với **3 cờ**:
+Chạy đúng **1 lần** bằng bộ ngưỡng đã khóa tại tag `lock-d27` (qua `python -m labkit --checkpoint holdout`), xuất [flags_holdout.csv](../../ket-qua/flags_holdout.csv) với **3 cờ**; nhóm đã mở CVAT xác nhận **3/3 cờ đều đúng (`checked=yes, correct=yes`)**:
 
-| Luật | Đơn vị | Khoảng frame | Giá trị đo | Nhận định từ số liệu |
+| Luật | Đơn vị | Khoảng frame | Giá trị đo | Xác nhận CVAT & kết luận |
 | --- | --- | --- | --- | --- |
-| `calib_step` | `cam01` | 12–19 | `0,75°` | Trước f12: xe đỗ `2,31 px`, xe chạy `2,08 px`. Từ f12–19: xe đỗ `13,40 px`, xe chạy `12,41 px` (lệch tương đương nhau) → **Calibration (`SNS`)** |
-| `implied_speed` | `track 3` | 14–15 | `95 m/s` | Nhảy vị trí đột ngột cùng frame với track 8 → nghi **đổi ID (`LBL`)** |
-| `implied_speed` | `track 8` | 14–15 | `91 m/s` | Cặp đổi ID với track 3 tại frame 14→15 (`LBL`) |
+| `calib_step` | `cam01` | 12–19 | `0,75°` | Trước f12: xe đỗ `2,31 px`, xe chạy `2,08 px`. Từ f12–19: xe đỗ `13,40 px`, xe chạy `12,41 px`. Đã xem f8 (khớp) và f14 (mọi hộp lệch trái ~12–14 px) → **Calibration (`SNS`)** |
+| `implied_speed` | `track 3` | 14–15 | `95 m/s` | Track 3 (xe đỗ `0,66 m/s`) nhảy sang làn xe chạy; đã xem `cam05` f14–15 xác nhận đổi ID với track 8 → **ID swap (`LBL`)** |
+| `implied_speed` | `track 8` | 14–15 | `91 m/s` | Track 8 (xe chạy `6,18 m/s`) nhảy vào vị trí xe đỗ; đã xem `cam05` f14–15 xác nhận tráo xe với track 3 → **ID swap (`LBL`)** |
 
-- Hai camera còn lại (`cam03`: trung vị `2,39 px`, hiệu chạy−đỗ `0,33 px`; `cam05`: trung vị `2,09 px`, hiệu `-0,09 px`) không có cờ.
-- Các cờ của `sequence_05` đang chờ xác nhận bằng quỹ lượt mở ảnh dự phòng (số lượt còn lại chờ coach xác nhận, xem mục 2) để chốt `checked`/`correct` và quyết định cuối cùng trong `qc6.csv` / `decision.md`.
+- Hai camera còn lại (`cam03`: trung vị `2,39 px`, hiệu chạy−đỗ `0,33 px`; `cam05`: trung vị `2,09 px`, hiệu `-0,09 px`) không có cờ, đủ điều kiện **Release**.
 
 ## 4. Quyết định bàn giao và điều kiện
 
-Đây là quyết định tạm, chờ coach trả lời về ba cặp hộp trùng và chờ xác nhận 3 cờ của sequence 05. Mọi camera của sequence 01–04 đã được mở ít nhất 1 ảnh. Chi tiết ở [qc6.csv](../../ket-qua/qc6.csv) và [decision.md](../../ket-qua/decision.md).
+Quyết định cuối cùng cho cả 5 sequence (chỉ còn Hold ở ba cặp hộp trùng chờ coach xác nhận). Mọi camera của sequence 01–05 đã được kiểm tra. Chi tiết ở [qc6.csv](../../ket-qua/qc6.csv) và [decision.md](../../ket-qua/decision.md).
 
 | Sequence | Đơn vị | Quyết định | Điều kiện |
 | --- | --- | --- | --- |
@@ -67,7 +66,9 @@ Chạy đúng **1 lần** bằng bộ ngưỡng đã khóa tại tag `lock-d27` 
 | 04 | track 90, frame 4–11 | Rework · `LBL`/`MDL` | Xóa box ma |
 | 04 | track 8 và 10, frame 0–19 | Hold | Coach xác nhận hộp trùng là lỗi hay do dữ liệu mô phỏng |
 | 04 | cam01, cam03, cam05, trừ các track trên | Release | — |
-| 05 | cam01, track 3 và track 8 | Chưa quyết định | Xem ảnh để xác nhận 3 cờ ở mục 3 |
+| 05 | cam01, frame 12–19 | Rework · `SNS` | Hiệu chuẩn lại cam01 từ frame 12; độ lệch mỗi frame không quá 0,5° |
+| 05 | track 3 và 8, từ frame 15 | Rework · `LBL` | Tách lại ID từ frame 15; chạy lại không còn cờ `implied_speed` |
+| 05 | Phần còn lại: cam01 frame 0–11, cam03, cam05 | Release | — |
 
 **Hộp trùng nhau.** Không luật nào báo, nhưng khi xem CVAT nhóm thấy hai xe chạy trùng hộp ở sequence 01 (track 8 và 10). Quét lại bằng số cho thấy hiện tượng này cũng có ở sequence 02 (track 7 và 9) và sequence 04 (track 8 và 10). Nhóm chưa kết luận đây là lỗi nhãn, vì các hộp vẫn chứa đủ điểm LiDAR.
 
