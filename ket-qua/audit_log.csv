@@ -1,1 +1,11 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,12,4,cam03,Hương,calib_step cam03 f8-19: xe đỗ và xe chạy có cùng lệch không?,"Xe đỗ track4 lệch ~16.4px ở f12, cùng chiều với xe chạy; residual nhảy từ ~1.4px (f0-7) lên ~19px từ f8 -> lệch calibration (SNS)"
+sequence_01,4,4,cam03,Hương,đối chứng trước frame 8: hộp có khớp không?,"Trước f8 hộp track4 khớp ~1.4px -> lệch bắt đầu đúng frame 8, là bước nhảy calibration chứ không phải đồng bộ"
+sequence_01,12,3,cam01,Hương,size_drift 25%: hộp có dài hơn thân xe không?,"Box dài hơn thân xe ~1.1m (l 5.44m so 4.35m trước f10), w/h khớp LiDAR -> nhãn chiều dài sai (LBL)"
+sequence_03,2,7,cam05,Việt,"moving_only cam05 f0-9: xe chạy lệch, xe đỗ khớp không?","Xe chạy track7 lệch ~13.6px, xe đỗ track3 lệch ~3.5px cùng frame -> lệch đồng bộ, chỉ xe chạy (SNS/PRC)"
+sequence_03,15,8,cam05,Việt,đoạn sau frame 9 xe chạy còn lệch không?,"Sau f9 xe chạy track8 còn lệch ~5px (giảm vì phần lớn đã đi xa) -> đồng bộ kéo dài, khoảng cờ 0-9 là tối thiểu"
+sequence_03,7,2,cam01,Việt,"yaw_flip: cuboid có ngược đầu xe không?","Yaw nhảy 180 độ ở f6/f10 nhưng cuboid đối xứng qua 180 độ nên khung hộp và hình chiếu không đổi (0 px); xe đứng yên 0.48 m/s -> cờ sai, không phải lỗi nhãn thấy được"
+sequence_03,11,4,cam01,Việt,"implied_speed 84 m/s: xe ID 4 trước khi nhảy","f11 track4 còn ở vị trí cũ, tâm nhảy ~8.4m ở f11->12 dù xe đứng yên -> nhầm ID/box (ID swap, LBL)"
+sequence_03,12,6,cam01,Việt,implied_speed 84 m/s: hai ID có đổi chỗ không?,"f12 tâm track6 nhảy sang vị trí xa, ID 4 và 6 đổi chỗ cho nhau -> ID swap (LBL)"
+sequence_04,6,5,cam01,Huỳnh,size_plausible l=9.5m: xe con bị vẽ hộp dài hay xe lớn thật?,"Xe con thật nhưng hộp dài 9.5m gấp đôi thân, w/h bình thường -> nhãn chiều dài sai (LBL)"
+sequence_04,10,90,cam05,Huỳnh,no_support: chỗ hộp track90 có vật gì không?,"Không có vật và 0 điểm LiDAR trong box suốt f4-11 -> ghost (LBL/MDL)"
