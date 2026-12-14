@@ -44,9 +44,9 @@ Việc mỗi người tự làm: báo cáo cá nhân kèm 3 câu Exit ticket và
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 4 (0,36 m/s). Cuboid khớp điểm LiDAR và khớp ảnh trên cả ba camera.
+- Xe chạy track: 8 (10,74 m/s). Cuboid khớp điểm LiDAR và khớp ảnh trên cả ba camera.
+- Nhân chứng đang bất đồng (nếu có): không có ở frame 0. Từ frame 8, ảnh cam03 bất đồng với LiDAR và cuboid (xem `ket-qua/check_report.md`).
 
 ## Cá nhân
 
