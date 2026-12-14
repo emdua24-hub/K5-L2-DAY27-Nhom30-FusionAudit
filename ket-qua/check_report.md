@@ -2,7 +2,7 @@
 
 Trạng thái: đã xem cả 8/8 cờ của sequence 01–04, cả 8 đều đúng. Các số px, độ và m/s dưới đây do script tính. Cột Đã xem, Đúng, Sai chỉ cập nhật sau khi xem trong CVAT.
 
-**Quỹ lượt mở ảnh:** ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính. Hai lượt đối chứng ở sequence 02 cũng chưa ghi vào nhật ký.
+**Quỹ lượt mở ảnh:** ở sequence 01, người xem đã lướt ảnh camera qua cả 20 frame, vượt mức 10 lượt mỗi sequence. `audit_log.csv` mới ghi 3 lượt đại diện cho sequence này, chưa phản ánh hết số ảnh đã mở, chờ coach hướng dẫn cách tính.
 
 ## 1. Cờ theo luật
 
@@ -54,7 +54,9 @@ Hiệu 4,5 px là mức cao nhất trên 11 camera × sequence không bị `movi
 
 **Calibration, sequence 01 cam03.** Ở frame 12, xe đỗ track 4 lệch 16,4 px, xe chạy track 8 lệch 20,1 px.
 
-**Đồng bộ, sequence 03 cam05.** Ở frame 2, xe đỗ track 3 lệch 3,5 px, xe chạy track 7 lệch 13,6 px. Ở frame 15, xe đỗ track 3 lệch 2,9 px, xe chạy track 8 lệch 118,5 px vì xe đã tới gần camera.
+**Đồng bộ, sequence 03 cam05.** Ở frame 2, xe đỗ track 3 lệch 3,5 px, xe chạy track 7 lệch 13,6 px. Ở frame 11, xe chạy track 8 lệch 58,2 px; dịch hộp theo vận tốc 0,20 s thì còn 3,2 px. Số của track 8 chỉ tính bằng script, chưa mở ảnh frame 11.
+
+Không dùng số của track 8 từ frame 12 trở đi trên cam05. Độ lệch thật khi đó vượt giới hạn ghép 120 px (`match_gate_px`) hoặc có detection khác gần hơn, nên script ghép nhầm với xe đỗ track 4 và 6. Ví dụ ở frame 15 script báo 118,5 px, nhưng đó là khoảng cách tới detection của track 6.
 
 **Lệch đồng bộ kéo dài cả 20 frame, dù cờ chỉ báo frame 0–9.** Dịch cuboid xe chạy theo vận tốc của nó rồi tìm độ dịch thời gian cho độ lệch nhỏ nhất, kết quả là 0,20 s ở frame 0–9 (còn 2,6 px) và 0,22 s ở frame 10–19 (còn 1,9 px). Các camera không có cờ đều cho kết quả trong khoảng ±0,04 s. Độ lệch px ở đoạn sau nhỏ hơn vì phần lớn xe chạy còn trong khung đã đi xa, không phải vì lỗi đã hết. Vì vậy khoảng frame của `moving_only` là mức tối thiểu.
 
