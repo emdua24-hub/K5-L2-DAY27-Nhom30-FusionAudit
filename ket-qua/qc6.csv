@@ -1,0 +1,13 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,0,0,,Release,"Trừ track 3 frame 10-19 (Rework) và track 8, 10 frame 11-19 (Hold), xem decision.md"
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Hiệu chuẩn lại cam03 từ frame 8; mở lại khi độ lệch trung vị mỗi frame không quá 0,5 độ ở frame 8-19"
+sequence_01,cam05,,khong,0,0,,Release,"Trừ track 3 frame 10-19 (Rework) và track 8, 10 frame 11-19 (Hold), xem decision.md"
+sequence_02,cam01,,chua_kiem,0,0,chua_kiem,Hold,"Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và coach trả lời về cặp track 7, 9 trùng hộp frame 0-17"
+sequence_02,cam03,,chua_kiem,0,0,chua_kiem,Hold,"Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và coach trả lời về cặp track 7, 9 trùng hộp frame 0-17"
+sequence_02,cam05,,chua_kiem,0,0,chua_kiem,Hold,"Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và coach trả lời về cặp track 7, 9 trùng hộp frame 0-17"
+sequence_03,cam01,,chua_kiem,0,0,chua_kiem,Hold,Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và không thấy hộp lệch
+sequence_03,cam03,,chua_kiem,0,0,chua_kiem,Hold,Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và không thấy hộp lệch
+sequence_03,cam05,,chua_kiem,0,0,chua_kiem,Hold,"Nghi lệch đồng bộ khoảng 0,2 s. Xem frame 2 và 15: nếu xe chạy lệch và xe đỗ khớp thì chuyển Rework (SNS hoặc PRC)"
+sequence_04,cam01,,chua_kiem,0,0,chua_kiem,Hold,"Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và coach trả lời về cặp track 8, 10 trùng hộp frame 0-19"
+sequence_04,cam03,,chua_kiem,0,0,chua_kiem,Hold,"Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và coach trả lời về cặp track 8, 10 trùng hộp frame 0-19"
+sequence_04,cam05,,chua_kiem,0,0,chua_kiem,Hold,"Chưa xem ảnh. Mở lại khi đã xem ít nhất 1 ảnh của camera này và coach trả lời về cặp track 8, 10 trùng hộp frame 0-19"
