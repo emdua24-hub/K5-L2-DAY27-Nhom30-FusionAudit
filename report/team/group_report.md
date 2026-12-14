@@ -36,9 +36,16 @@ So với mẫu, nhóm đổi `moving_px` từ 6,0 xuống 5,5 và `moving_speed_
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Chưa chạy. Điền số cờ, camera hoặc track, khoảng frame và số cờ đã xem từ `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+Chạy đúng **1 lần** bằng bộ ngưỡng đã khóa tại tag `lock-d27` (qua `python -m labkit --checkpoint holdout`), xuất [flags_holdout.csv](../../ket-qua/flags_holdout.csv) với **3 cờ**:
 
-...
+| Luật | Đơn vị | Khoảng frame | Giá trị đo | Nhận định từ số liệu |
+| --- | --- | --- | --- | --- |
+| `calib_step` | `cam01` | 12–19 | `0,75°` | Trước f12: xe đỗ `2,31 px`, xe chạy `2,08 px`. Từ f12–19: xe đỗ `13,40 px`, xe chạy `12,41 px` (lệch tương đương nhau) → **Calibration (`SNS`)** |
+| `implied_speed` | `track 3` | 14–15 | `95 m/s` | Nhảy vị trí đột ngột cùng frame với track 8 → nghi **đổi ID (`LBL`)** |
+| `implied_speed` | `track 8` | 14–15 | `91 m/s` | Cặp đổi ID với track 3 tại frame 14→15 (`LBL`) |
+
+- Hai camera còn lại (`cam03`: trung vị `2,39 px`, hiệu chạy−đỗ `0,33 px`; `cam05`: trung vị `2,09 px`, hiệu `-0,09 px`) không có cờ.
+- Các cờ của `sequence_05` đang chờ xác nhận bằng quỹ lượt mở ảnh dự phòng (còn 18/30 lượt) để chốt `checked`/`correct` và quyết định cuối cùng trong `qc6.csv` / `decision.md`.
 
 ## 4. Quyết định bàn giao và điều kiện
 

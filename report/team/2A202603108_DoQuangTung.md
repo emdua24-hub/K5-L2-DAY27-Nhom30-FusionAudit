@@ -18,7 +18,7 @@
 ## 3. Bằng chứng
 
 - Tệp phụ trách trong `ket-qua/`: `track_health_01..04.csv`, `flags_01..04.csv`, `flags_holdout.csv`, `present.pdf` (slide 4).
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: Đã xuất đủ 4 file `track_health_01..04.csv` (41 track), cập nhật `checked`/`correct` trên `flags_01..04.csv` *(bổ sung số dòng `audit_log.csv` và `flags_holdout.csv` sau T3–T4)*.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: Đã xuất đủ 4 file `track_health_01..04.csv` (41 track); 2 lượt đối chứng `sequence_02` trong `audit_log.csv` (dòng 12–13); gắn tag `lock-d27`; chạy hold-out `sequence_05` đúng 1 lần xuất `flags_holdout.csv` (3 cờ: `calib_step cam01 f12–19 0.75 deg`, `implied_speed track 3 & 8 f14–15 95 & 91 m/s`).
 
 ## 4. Exit ticket (3 câu)
 
