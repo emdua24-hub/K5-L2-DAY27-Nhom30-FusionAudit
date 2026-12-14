@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27 · Nhom30
 
-**Bản tạm.** Sequence 01–04 đã xem xong 8/8 cờ, cả 8 đều đúng. Sequence 05 (chạy 1 lần tại tag `lock-d27`): 3/3 cờ đúng. Còn Hold: ba cặp hộp trùng chờ coach. Mọi camera × sequence đã mở ít nhất 1 ảnh. Sequence 05 chưa chạy.
+**Bản tạm.** Sequence 01–04 đã xem xong 8/8 cờ, cả 8 đều đúng. Sequence 05 (chạy 1 lần tại tag `lock-d27`): 3/3 cờ đúng. Còn Hold: ba cặp hộp trùng chờ coach. Mọi camera × sequence đã mở ít nhất 1 ảnh.
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
 | --- | --- | --- | --- | --- |
